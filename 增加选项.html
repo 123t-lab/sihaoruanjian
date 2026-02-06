@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电缆标准查询系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+        document.oncontextmenu = function () { return false; };
+        document.onkeydown = function (e) {
+            const key = e.keyCode || e.which;
+            if (key === 123 || (e.ctrlKey && key === 85) || (e.ctrlKey && key === 83) || (e.ctrlKey && e.shiftKey && key === 73)) {
+                e.preventDefault();
+                return false;
+            }
+        };
+        document.onkeydown = function (e) {
+            if (e.ctrlKey && e.keyCode === 83) {
+                e.preventDefault();
+                alert('禁止保存页面！');
+            }
+        };
+    </script>
+    <header>
+        <div class="header-content">
+            <h1>电缆标准查询系统</h1>
+            <p class="subtitle">提供全面的电缆行业标准信息，助力产品质检与技术研发</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索标准编号、名称或关键词...">
+                <button class="search-btn" onclick="searchStandards()">Call me</button>
+            </div>
+
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label>标准类型：</label>
+                    <select class="filter-select" id="typeFilter">
+                        <option value="all">全部</option>
+                        <option value="national">国家标准</option>
+                        <option value="industry">行业标准</option>
+                        <option value="international">国际标准</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>电缆品类：</label>
+                    <select class="filter-select" id="voltageFilter">
+                        <option value="all">全部</option>
+                        <option value="low">低压电缆</option>
+                        <option value="medium">中压电缆</option>
+                        <option value="high">高压电缆</option>
+                        <option value="jk">架空绝缘电缆</option>
+                        <option value="kz">控制电缆</option>
+                        <option value="mk">煤矿用电缆</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>发布年份：</label>
+                    <select class="filter-select" id="yearFilter">
+                        <option value="all">全部</option>
+                        <option value="2025">2025年</option>
+                        <option value="2020">2020年</option>
+                        <option value="2015">2015年</option>
+                        <option value="2011">2011年</option>
+                        <option value="2009">2009年</option>
+                        <option value="2008">2008年</option>
+                        <option value="2007">2007年</option>
+                        <option value="1999">1999年</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>实验类型：</label>
+                    <select class="filter-select" id="shFilter" text>
+                        <option value="all">全部</option>
+                        <option value="lhj">铝合金</option>
+                        <option value="bs">标识</option>
+                        <option value="dt">电缆导体电性能试验</option>
+                        <option value="rys">热延伸试验</option>
+                        <option value="rss">热收缩试验</option>
+                        <option value="rsz">热失重试验</option>
+                        <option value="rlh">热老化试验</option>
+                        <option value="jx">机械性能试验</option>
+                        <option value="kkl">抗开裂试验</option>
+                        <option value="bdy">不定义</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="standards-section">
+            <h2 class="section-title">常用电缆标准</h2>
+            <div class="standards-grid" id="standardsGrid">
+            </div>
+        </div>
+    </div>
+
+    <div id="standardModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <div class="modal-info" id="modalInfo"></div>
+            <div class="modal-desc" id="modalDesc"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 电缆标准查询系统 | 数据更新时间：2026-01-19</p>
+            <p>本系统仅供参考，具体标准内容请以官方发布为准</p>
+            <p>致青春</p>
+            <p class="author-signature">——Mr.Tian Hongkuan</p>
+        </div>
+    </footer>
+    <div class="hidden-button-container">
+        <div class="hidden-button">致22岁</div>
+    </div>
+    <script src="自动刷新script.js"></script>
+</body>
+
+</html>
